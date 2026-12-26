@@ -516,7 +516,39 @@
             }
 
             bindEvents() {
-                document.getElementById('ruleForm').addEventListener('submit', (e) => this.addRule(e));
+                const ruleForm = document.getElementById('ruleForm');
+                let ruleImeComposing = false;
+                let ruleImeLastEndAt = 0;
+                ruleForm.addEventListener('compositionstart', () => { ruleImeComposing = true; });
+                ruleForm.addEventListener('compositionend', () => {
+                    ruleImeComposing = false;
+                    ruleImeLastEndAt = Date.now();
+                });
+                ruleForm.addEventListener('focusout', () => { ruleImeComposing = false; });
+                ruleForm.addEventListener('keydown', (e) => {
+                    if (
+                        e.key === 'Enter' &&
+                        (e.isComposing ||
+                            e.keyCode === 229 ||
+                            ruleImeComposing ||
+                            (ruleImeLastEndAt && Date.now() - ruleImeLastEndAt < 120))
+                    ) {
+                        const target = e.target;
+                        if (!target || target.tagName !== 'TEXTAREA') {
+                            e.preventDefault();
+                        }
+                    }
+                }, true);
+                ruleForm.addEventListener('submit', (e) => {
+                    if (
+                        ruleImeComposing ||
+                        (ruleImeLastEndAt && Date.now() - ruleImeLastEndAt < 120)
+                    ) {
+                        e.preventDefault();
+                        return;
+                    }
+                    this.addRule(e);
+                });
                 document.getElementById('startBtn').addEventListener('click', () => this.startTracking());
                 document.getElementById('stopBtn').addEventListener('click', () => this.stopTracking());
                 document.getElementById('testBtn').addEventListener('click', () => this.testProducts());
