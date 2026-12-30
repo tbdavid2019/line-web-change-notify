@@ -41,7 +41,7 @@
   "license": "MIT",
   "overrides": {
     "css-what": "8.1.0",
-    "minimatch": "11.0.10",
+    "minimatch": "^11.0.25",
     "glob": "14.0.6",
     "fast-xml-parser": "5.12.1",
     "form-data": "2.5.6",
