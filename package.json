@@ -6,12 +6,13 @@
   "scripts": {
     "start": "node app.js",
     "dev": "nodemon app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@line/bot-sdk": "^10.2.0",
     "@sparticuz/chromium": "latest",
-    "axios": "^1.6.0",
+    "axios": "^1.22.0",
     "chalk": "^4.1.2",
     "cheerio": "^1.0.0-rc.12",
     "cors": "^2.8.5",
@@ -24,7 +25,8 @@
     "puppeteer-core": "^25.16.0"
   },
   "devDependencies": {
-    "nodemon": "^1.0.2"
+    "nodemon": "^1.0.2",
+    "patch-package": "^8.0.0"
   },
   "keywords": [
     "line-bot",
@@ -50,6 +52,7 @@
     "update-notifier": "7.3.1",
     "websocket-driver": "0.8.3",
     "ws": "8.23.0",
-    "parse5": "8.1.1"
+    "parse5": "8.1.1",
+    "domutils": "4.1.2"
   }
 }
